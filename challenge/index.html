@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fff3df">
+  <title>奶油方糕挑战 · 一刀分毫</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #42291d;
+      background: #fff3df;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+    }
+    main {
+      inline-size: min(100%, 400px);
+      padding: clamp(20px, 6vw, 34px);
+      border: 1px solid #e7cdaa;
+      border-radius: 24px;
+      background: #fffbf2;
+    }
+    h1, p { margin: 0; }
+    h1 { font-size: clamp(26px, 7vw, 34px); line-height: 1.2; }
+    .brand { color: #8a432c; font-weight: 700; margin-block-end: 10px; }
+    .overview { color: #6c4b3a; margin-block-start: 12px; line-height: 1.6; }
+    .actions { display: grid; gap: 10px; margin-block: 24px; }
+    .button, button, input {
+      min-block-size: 44px;
+      border-radius: 12px;
+      font: inherit;
+    }
+    .button, button {
+      display: grid;
+      place-items: center;
+      padding: 10px 14px;
+      border: 1px solid #bc8c66;
+      background: #fff7e8;
+      color: #42291d;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .button.primary { color: #fff; background: #873d2c; border-color: #873d2c; }
+    .button:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid #873d2c;
+      outline-offset: 3px;
+    }
+    label { display: block; margin-block-end: 8px; font-weight: 700; }
+    .copy-row { display: flex; gap: 8px; }
+    input {
+      flex: 1;
+      min-inline-size: 0;
+      padding-inline: 10px;
+      border: 1px solid #bc8c66;
+      background: #fff;
+      color: #42291d;
+      font-family: ui-monospace, monospace;
+    }
+    .hint {
+      color: #6c4b3a;
+      font-size: .875rem;
+      line-height: 1.5;
+      margin-block-start: 10px;
+    }
+    #copy-feedback:not(:empty) { margin-block-start: 8px; }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="title">
+    <p class="brand">一刀分毫</p>
+    <h1 id="title">奶油方糕挑战</h1>
+    <p class="overview">沿蛋糕划一刀，看谁切得更接近对半。</p>
+    <p class="hint" id="challenge-error" role="status" hidden>挑战码无效，请好友从结算页重新分享。</p>
+    <section id="challenge" hidden aria-label="参加挑战">
+      <div class="actions">
+        <a class="button primary" id="open-game">打开游戏</a>
+        <a class="button" id="install-game">通过 Google Play 安装</a>
+      </div>
+      <label for="challenge-code">挑战码</label>
+      <div class="copy-row">
+        <input id="challenge-code" readonly spellcheck="false" autocomplete="off">
+        <button id="copy-code" type="button" command="--copy" commandfor="challenge-code">复制</button>
+      </div>
+      <p id="copy-feedback" class="hint" role="status"></p>
+      <p class="hint">链接打不开时，可在游戏里粘贴挑战码。</p>
+    </section>
+    <noscript><p class="hint">启用 JavaScript 后可打开挑战链接。</p></noscript>
+  </main>
+  <script>
+    const tokens = new URLSearchParams(location.search).getAll('c');
+    const token = tokens.length === 1 ? tokens[0] : '';
+    const match = /^c1\.(0|[1-9][0-9]{0,3})$/.exec(token);
+
+    if (!match || match[0] !== token || Number(match[1]) > 5000) {
+      document.getElementById('challenge-error').hidden = false;
+    } else {
+      const referrer = new URLSearchParams({ c: token }).toString();
+      const installUrl = new URL('https://play.google.com/store/apps/details');
+      installUrl.searchParams.set('id', 'com.midnightstall.exactcut');
+      installUrl.searchParams.set('referrer', referrer);
+      document.getElementById('open-game').href = `exactcut://challenge?${referrer}`;
+      document.getElementById('install-game').href = installUrl.href;
+
+      const input = document.getElementById('challenge-code');
+      const copyButton = document.getElementById('copy-code');
+      const feedback = document.getElementById('copy-feedback');
+      input.value = token;
+
+      async function copyCode() {
+        try {
+          await navigator.clipboard.writeText(input.value);
+          feedback.textContent = '已复制挑战码。';
+        } catch {
+          input.focus();
+          input.select();
+          feedback.textContent = '请长按挑战码并选择「复制」。';
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        input.addEventListener('command', event => {
+          if (event.source === copyButton && event.command === '--copy') copyCode();
+        });
+      } else {
+        copyButton.addEventListener('click', copyCode);
+      }
+
+      document.getElementById('challenge').hidden = false;
+    }
+  </script>
+</body>
+</html>
