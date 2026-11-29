@@ -7,9 +7,9 @@
       "namespace": "android_app",
       "package_name": "com.midnightstall.exactcut",
       "sha256_cert_fingerprints": [
-        "AE:C7:3C:17:99:3A:5F:4B:F9:88:2F:49:AC:E4:43:0C:93:F6:3A:AC:25:72:CB:6E:C1:BB:21:25:F1:B5:16:7F",
         "E3:88:15:5B:34:10:88:30:19:66:0E:06:22:2D:60:6E:CB:9E:B3:2E:72:2A:EF:8E:AB:CF:2F:DC:5E:31:97:4D",
-        "96:8F:44:C7:BC:20:73:09:64:A9:DC:69:31:9C:6C:56:37:08:92:5A:36:FB:0A:2F:D9:8C:25:CD:64:19:B1:53"
+        "96:8F:44:C7:BC:20:73:09:64:A9:DC:69:31:9C:6C:56:37:08:92:5A:36:FB:0A:2F:D9:8C:25:CD:64:19:B1:53",
+        "AE:C7:3C:17:99:3A:5F:4B:F9:88:2F:49:AC:E4:43:0C:93:F6:3A:AC:25:72:CB:6E:C1:BB:21:25:F1:B5:16:7F"
       ]
     }
   }

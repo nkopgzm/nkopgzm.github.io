@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en-US">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#fff3df">
-  <title>奶油方糕挑战 · 一刀分毫</title>
+  <title>Friend Challenge · Exact Cut: Midnight Stall</title>
   <style>
     :root {
       color-scheme: light;
@@ -23,7 +23,7 @@
       padding: 24px 16px;
     }
     main {
-      inline-size: min(100%, 400px);
+      inline-size: min(100%, 440px);
       padding: clamp(20px, 6vw, 34px);
       border: 1px solid #e7cdaa;
       border-radius: 24px;
@@ -32,6 +32,9 @@
     h1, p { margin: 0; }
     h1 { font-size: clamp(26px, 7vw, 34px); line-height: 1.2; }
     .brand { color: #8a432c; font-weight: 700; margin-block-end: 10px; }
+    .language { display: flex; justify-content: flex-end; gap: 6px; margin-block-end: 16px; }
+    .language button { padding-inline: 10px; font-size: .875rem; }
+    .language button[aria-pressed="true"] { background: #873d2c; border-color: #873d2c; color: #fff; }
     .overview { color: #6c4b3a; margin-block-start: 12px; line-height: 1.6; }
     .actions { display: grid; gap: 10px; margin-block: 24px; }
     .button, button, input {
@@ -52,7 +55,7 @@
       cursor: pointer;
     }
     .button.primary { color: #fff; background: #873d2c; border-color: #873d2c; }
-    .button:focus-visible, button:focus-visible, input:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
       outline: 3px solid #873d2c;
       outline-offset: 3px;
     }
@@ -74,69 +77,186 @@
       margin-block-start: 10px;
     }
     #copy-feedback:not(:empty) { margin-block-start: 8px; }
+    a { color: #873d2c; text-underline-offset: .16em; }
+    details, footer { margin-block-start: 22px; padding-block-start: 16px; border-top: 1px solid #e7cdaa; }
+    summary { font-weight: 700; cursor: pointer; }
+    footer a { display: inline-flex; align-items: center; min-block-size: 44px; font-weight: 700; }
   </style>
 </head>
 <body>
   <main aria-labelledby="title">
-    <p class="brand">一刀分毫</p>
-    <h1 id="title">奶油方糕挑战</h1>
-    <p class="overview">沿蛋糕划一刀，看谁切得更接近对半。</p>
-    <p class="hint" id="challenge-error" role="status" hidden>挑战码无效，请好友从结算页重新分享。</p>
-    <section id="challenge" hidden aria-label="参加挑战">
-      <div class="actions">
-        <a class="button primary" id="open-game">打开游戏</a>
-        <a class="button" id="install-game">通过 Google Play 安装</a>
-      </div>
-      <label for="challenge-code">挑战码</label>
+    <div class="language">
+      <button type="button" data-language="en-US" lang="en-US" aria-pressed="true">English</button>
+      <button type="button" data-language="zh-CN" lang="zh-CN" aria-pressed="false">简体中文</button>
+    </div>
+    <p class="brand" id="brand">Exact Cut: Midnight Stall</p>
+    <h1 id="title">Friend Challenge</h1>
+    <p class="overview" id="overview">Play the same challenge and see who can make the more precise cut.</p>
+    <p class="hint" id="challenge-error" role="status" hidden></p>
+    <div class="actions">
+      <a class="button primary" id="open-game" hidden>Open game</a>
+      <a class="button" id="install-game" href="https://play.google.com/store/apps/details?id=com.midnightstall.exactcut">Install on Google Play</a>
+    </div>
+    <div id="challenge" hidden>
+      <label id="code-label" for="challenge-code">Challenge code</label>
       <div class="copy-row">
-        <input id="challenge-code" readonly spellcheck="false" autocomplete="off">
-        <button id="copy-code" type="button" command="--copy" commandfor="challenge-code">复制</button>
+        <input id="challenge-code" dir="ltr" readonly spellcheck="false" autocomplete="off">
+        <button id="copy-code" type="button">Copy</button>
       </div>
       <p id="copy-feedback" class="hint" role="status"></p>
-      <p class="hint">链接打不开时，可在游戏里粘贴挑战码。</p>
-    </section>
-    <noscript><p class="hint">启用 JavaScript 后可打开挑战链接。</p></noscript>
+      <p class="hint" id="paste-help">If the link or install does not open the challenge, open the game and paste this code in Friend Challenge.</p>
+    </div>
+    <details>
+      <summary id="test-heading">Joining a Google Play test</summary>
+      <p class="hint" id="test-help">Use the Google account invited by the organizer. Join the tester group first if required, then open the track’s opt-in link and select “Become a tester.” For an internal test, use the invitation from your organizer. After joining, return here and install from this page to pass along your challenge.</p>
+      <p class="hint"><a id="opt-in" href="https://play.google.com/apps/testing/com.midnightstall.exactcut">Open the closed-test opt-in page</a></p>
+    </details>
+    <details>
+      <summary id="store-heading">Google Play won’t open</summary>
+      <p class="hint" id="store-help">Open this page in your device’s browser and try the install link again. If the listing is unavailable, check that the Play Store uses the invited account and that you joined the test. Ask the organizer for the current invite if you still can’t access the listing. If the game is already installed, open it from your home screen and paste the challenge code.</p>
+    </details>
+    <noscript><p class="hint">Enable JavaScript to open or copy the challenge code. 启用 JavaScript 后可打开或复制挑战码。</p></noscript>
+    <footer><a id="privacy" href="./privacy.html">Privacy Policy <span lang="zh-CN">&nbsp;/ 隐私政策</span></a></footer>
   </main>
   <script>
-    const tokens = new URLSearchParams(location.search).getAll('c');
-    const token = tokens.length === 1 ? tokens[0] : '';
-    const match = /^c1\.(0|[1-9][0-9]{0,3})$/.exec(token);
+    const byId = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const fields = ['challenge', 'stage', 'seed', 'errHundredths', 'targetErr', 'errTenths',
+      'assisted', 'failed', 'practice', 'shareType', 'from'];
+    const gameLink = 'exactcut://challenge?';
+    // Match the share generator and Android's packed token limit.
+    const maxChallengeCodeLength = 1600;
 
-    if (!match || match[0] !== token || Number(match[1]) > 5000) {
-      document.getElementById('challenge-error').hidden = false;
-    } else {
-      const referrer = new URLSearchParams({ c: token }).toString();
-      const installUrl = new URL('https://play.google.com/store/apps/details');
-      installUrl.searchParams.set('id', 'com.midnightstall.exactcut');
-      installUrl.searchParams.set('referrer', referrer);
-      document.getElementById('open-game').href = `exactcut://challenge?${referrer}`;
-      document.getElementById('install-game').href = installUrl.href;
+    function isValidChallenge(query) {
+      if (query.get('challenge') !== '1' || query.has('c') ||
+          fields.some(key => query.getAll(key).length > 1)) return false;
+      for (const [key, limit] of [['stage', 64], ['seed', 80]]) {
+        const value = query.get(key);
+        if (!value || value !== value.trim() || [...value].length > limit || /[\u0000-\u001f\u007f-\u009f\ufffd]/.test(value)) return false;
+      }
+      for (const [key, format, limit] of [
+        ['errHundredths', /^[0-9]{1,5}(?![\s\S])/, 10000],
+        ['targetErr', /^[0-9]{1,3}(?:\.[0-9]{1,2})?(?![\s\S])/, 100],
+        ['errTenths', /^[0-9]{1,4}(?![\s\S])/, 1000]
+      ]) {
+        if (query.has(key) && (!format.test(query.get(key)) || Number(query.get(key)) > limit)) return false;
+      }
+      for (const key of ['assisted', 'failed', 'practice']) {
+        if (query.has(key) && !['0', '1', 'false', 'true'].includes(query.get(key))) return false;
+      }
+      return !query.has('shareType') || ['duel', 'practice', 'fail'].includes(query.get('shareType'));
+    }
 
-      const input = document.getElementById('challenge-code');
-      const copyButton = document.getElementById('copy-code');
-      const feedback = document.getElementById('copy-feedback');
-      input.value = token;
+    function encodeChallenge(query) {
+      return btoa(query).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
 
-      async function copyCode() {
+    function parseChallenge(query) {
+      // Count decoded names before reading values, including empty duplicates.
+      const tokens = query.getAll('c');
+      if (tokens.length > 1) return null;
+      if (tokens.length === 1) {
+        if (fields.some(key => query.has(key))) return null;
+        const code = tokens[0];
+        const legacy = /^c1\.(0|[1-9][0-9]{0,3})(?![\s\S])/.exec(code);
+        if (legacy) return Number(legacy[1]) <= 5000 ? code : null;
+        if (code.length > maxChallengeCodeLength || !/^c2\.[A-Za-z0-9_-]+(?![\s\S])/.test(code)) return null;
+        const payload = code.slice(3);
         try {
-          await navigator.clipboard.writeText(input.value);
-          feedback.textContent = '已复制挑战码。';
+          const decoded = atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
+          if (encodeChallenge(decoded) !== payload || /[^A-Za-z0-9%&=+_.*!~'()-]|%(?![0-9A-Fa-f]{2})/.test(decoded)) return null;
+          const fieldsInCode = new URLSearchParams(decoded);
+          for (const key of fieldsInCode.keys()) {
+            if (!fields.includes(key)) return null;
+          }
+          return isValidChallenge(fieldsInCode) ? code : null;
         } catch {
-          input.focus();
-          input.select();
-          feedback.textContent = '请长按挑战码并选择「复制」。';
+          return null;
         }
       }
 
-      if ('CommandEvent' in window) {
-        input.addEventListener('command', event => {
-          if (event.source === copyButton && event.command === '--copy') copyCode();
-        });
-      } else {
-        copyButton.addEventListener('click', copyCode);
+      if (!isValidChallenge(query)) return null;
+      const normalized = new URLSearchParams();
+      for (const key of fields) {
+        if (query.has(key)) normalized.set(key, query.get(key));
       }
+      const code = `c2.${encodeChallenge(normalized.toString())}`;
+      return code.length <= maxChallengeCodeLength ? code : null;
+    }
 
-      document.getElementById('challenge').hidden = false;
+    const code = parseChallenge(params);
+    const input = byId('challenge-code');
+    let copyResult = '';
+    let language;
+    const languageButtons = document.querySelectorAll('[data-language]');
+    const chinese = {
+      brand: '一刀分毫：深夜切切摊',
+      title: '好友挑战',
+      overview: '和好友切同一道题，看看谁切得更准。',
+      'open-game': '打开游戏',
+      'install-game': '通过 Google Play 安装',
+      'code-label': '挑战码',
+      'copy-code': '复制',
+      'paste-help': '如果链接打不开挑战，或安装后未进入挑战，请打开游戏，在「好友挑战」中粘贴挑战码。',
+      'test-heading': '加入 Google Play 测试',
+      'test-help': '请使用获邀的 Google 账号。如需加入测试群组，请先加入群组，再打开该轨道的加入测试链接并选择「成为测试人员」。内部测试请使用组织者发来的邀请。加入后返回本页安装，系统会随安装传递挑战。',
+      'opt-in': '打开封闭测试加入页面',
+      'store-heading': 'Google Play 商店打不开',
+      'store-help': '请用设备浏览器打开本页，再点安装链接。如果看不到商店详情，请确认 Play 商店已切换至获邀账号且已加入测试。仍无法访问时，请向组织者索取当前邀请。已安装游戏的玩家可从主屏幕打开游戏并粘贴挑战码。'
+    };
+    const english = Object.fromEntries(Object.keys(chinese).map(id => [id, byId(id).textContent]));
+    const messages = {
+      'en-US': { missing: 'Open a link shared by a friend to play their challenge.',
+        invalid: 'This challenge code is invalid. Ask your friend to share it again.',
+        copied: 'Challenge code copied.', manual: 'The code is selected. Use your device’s Copy command.' },
+      'zh-CN': { missing: '请打开好友分享的链接，参加好友挑战。',
+        invalid: '挑战码无效，请好友重新分享。',
+        copied: '已复制挑战码。', manual: '已选中挑战码，请使用设备的复制功能。' }
+    };
+
+    function setLanguage(next) {
+      language = next;
+      document.documentElement.lang = next;
+      const copy = next === 'zh-CN' ? chinese : english;
+      for (const [id, value] of Object.entries(copy)) byId(id).textContent = value;
+      document.title = `${copy.title} · ${copy.brand}`;
+      for (const button of languageButtons) button.setAttribute('aria-pressed', String(button.dataset.language === next));
+      byId('privacy').href = next === 'zh-CN' ? './privacy.html?lang=zh-CN' : './privacy.html';
+      byId('challenge-error').textContent = messages[next][fields.some(key => params.has(key)) || params.has('c') ? 'invalid' : 'missing'];
+      byId('copy-feedback').textContent = messages[next][copyResult] || '';
+    }
+
+    for (const button of languageButtons) button.addEventListener('click', () => setLanguage(button.dataset.language));
+    setLanguage(params.get('lang') === 'zh-CN' ? 'zh-CN' : 'en-US');
+
+    if (code) {
+      const referrer = `c=${code}`;
+      const install = byId('install-game');
+      const installUrl = new URL(install.href);
+      installUrl.searchParams.set('referrer', referrer);
+      install.href = installUrl.href;
+      const open = byId('open-game');
+      open.href = gameLink + referrer;
+      open.hidden = false;
+      input.value = code;
+      byId('challenge').hidden = false;
+      byId('copy-code').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          copyResult = 'copied';
+        } catch {
+          input.focus();
+          input.select();
+          try {
+            copyResult = document.execCommand('copy') ? 'copied' : 'manual';
+          } catch {
+            copyResult = 'manual';
+          }
+        }
+        byId('copy-feedback').textContent = messages[language][copyResult];
+      });
+    } else {
+      byId('challenge-error').hidden = false;
     }
   </script>
 </body>
